@@ -31,18 +31,21 @@ jobs:
         uses: actions/setup-node@v6
         with:
           node-version: 22
+      - name: Verify the GlobalSign intermediate for PAGASA
+        run: |
+          cert_der="$RUNNER_TEMP/globalsign-r46-ov-2025.crt"
+          cert_pem="$RUNNER_TEMP/globalsign-r46-ov-2025.pem"
+          curl --fail --silent --show-error --location --max-time 30 https://secure.globalsign.com/cacert/gsgccr46ovtlsca2025.crt --output "$cert_der"
+          fingerprint="$(openssl x509 -inform DER -in "$cert_der" -noout -fingerprint -sha1 | cut -d= -f2 | tr -d ':')"
+          test "$fingerprint" = "82F8D711875FA3B9CF9201ABF6224FBAC6712770"
+          openssl x509 -inform DER -in "$cert_der" -out "$cert_pem"
+          echo "NODE_EXTRA_CA_CERTS=$cert_pem" >> "$GITHUB_ENV"
       - name: Test advisory parser
         run: node --test
       - name: Fetch current PAGASA notices
         id: feed
         continue-on-error: true
-        run: |
-          curl --fail --silent --show-error --location --retry 2 --max-time 30 \
-            --header "Accept: application/json" \
-            --user-agent "Abiso-Bataan/1.0 (public civic tracker)" \
-            https://panahon.gov.ph/api/v1/cap-alerts \
-            --output "$RUNNER_TEMP/panahon.json"
-          node scripts/update.mjs "$RUNNER_TEMP/panahon.json"
+        run: node scripts/update.mjs
       - name: Build static site
         run: node scripts/build.mjs
       - name: Upload GitHub Pages artifact
