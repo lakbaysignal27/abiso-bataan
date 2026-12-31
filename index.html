@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="A public tracker for PAGASA advisories affecting Bataan and official local source links.">
+  <title>Abiso Bataan — Public Advisories</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <div>
+        <h1>Abiso Bataan</h1>
+        <p class="subtitle" id="subtitle">PAGASA advisories and official local sources for Bataan</p>
+        <p class="clock-row"><time id="clock" aria-label="Philippine Standard Time">—</time><span class="live" id="live"><i></i><span>CHECKING</span></span></p>
+        <p class="updated"><span id="updated-label">Last feed check</span> <time id="updated-time">—</time></p>
+      </div>
+      <div class="header-controls">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light theme">Light</button>
+        <div class="language" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="tl" aria-pressed="false">TL</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="urgent" aria-labelledby="advisory-heading">
+        <div class="section-heading">
+          <h2 id="advisory-heading">Active PAGASA Advisories</h2>
+          <button type="button" class="text-button" id="refresh">Refresh</button>
+        </div>
+        <div id="alert-status" class="status status-unknown" role="status" aria-live="polite">Checking the latest feed.</div>
+        <div id="alert-list"></div>
+        <p class="note warning-note" id="warning-note">No matching notices is not an all-clear. Follow PAGASA and your LGU during an emergency.</p>
+      </section>
+
+      <section aria-labelledby="coverage-heading">
+        <h2 id="coverage-heading">Bataan LGU Coverage</h2>
+        <p class="note" id="coverage-note">PAGASA CAP area names are matched against 12 city and municipal names. Polygon-only notices may not match. No barangay feeds are connected.</p>
+        <div id="lgu-list" class="lgu-list" aria-live="polite"></div>
+      </section>
+
+      <section aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Official Sources</h2>
+        <ul class="sources">
+          <li><a href="https://panahon.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA PANaHON</a><span id="panahon-desc">Structured CAP alert list checked automatically</span></li>
+          <li><a href="https://www.pagasa.dost.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA</a><span id="pagasa-desc">Official bulletins and warnings</span></li>
+          <li><a href="https://bataan.gov.ph/services/disaster-risk-reduction-and-management/provincial-disaster-risk-reduction-and-management-office-hotline-services/" target="_blank" rel="noopener noreferrer">Bataan PDRRMO</a><span id="pdrrmo-desc">Official provincial disaster office and hotline information</span></li>
+          <li><a href="https://linktr.ee/1Bataan" target="_blank" rel="noopener noreferrer">1Bataan</a><span id="province-desc">Provincial Government public channels</span></li>
+        </ul>
+        <p class="note" id="source-limit">The municipality links below are a source directory. Their posts are not automatically monitored unless an authorized structured feed is listed.</p>
+      </section>
+
+      <section aria-labelledby="weather-heading">
+        <h2 id="weather-heading">Weather</h2>
+        <p id="weather-link-copy">For model forecasts at 12 Bataan LGU centers, open Panahon Bataan.</p>
+        <p class="weather-link"><a href="https://lakbaysignal27.github.io/panahon-bataan/">Open Panahon Bataan →</a></p>
+        <p class="note" id="weather-warning">Model forecasts are not observed conditions, flood warnings, or travel clearance.</p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a id="repo-link" href="https://github.com/lakbaysignal27/abiso-bataan" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+        <a href="https://panahon.gov.ph/" target="_blank" rel="noopener noreferrer">PAGASA PANaHON</a>
+        <button type="button" class="text-button" id="report">Report an Issue</button>
+      </div>
+      <p id="credit">Independent community project • Built for Bataan • Open source</p>
+      <p id="independent">Not an official emergency service. Follow PAGASA, PDRRMO, and LGU instructions.</p>
+    </footer>
+  </div>
+  <dialog id="report-dialog">
+    <form id="report-form">
+      <h2 id="report-heading">Report an Issue</h2>
+      <p id="report-help">Describe the notice or source that needs correction. Do not include personal information.</p>
+      <label for="report-text" id="report-label">Issue details</label>
+      <textarea id="report-text" required rows="5" maxlength="1500"></textarea>
+      <div class="dialog-actions">
+        <button type="button" id="close-report">Cancel</button>
+        <button type="submit" id="submit-report">Open GitHub issue</button>
+      </div>
+      <p id="report-result" role="status"></p>
+    </form>
+  </dialog>
+  <script src="data/site-config.js"></script>
+  <script src="data/snapshot.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
